@@ -255,7 +255,7 @@
     .page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.25rem; }
     .page-title { font-size: 1.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.5px; }
 
-    .reels-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .reels-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
     .reel-card {
       background: var(--card-white);
       border-radius: 16px;
@@ -478,6 +478,56 @@
       .reels-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
       .posts-grid-4 { grid-template-columns: 1fr; }
     }
+    /* ===== Mejoras dic 2026: entrada animada, etiquetas y vista ampliada ===== */
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(28px) scale(0.96); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes titleIn {
+      from { opacity: 0; transform: translateX(-24px); letter-spacing: 4px; }
+      to   { opacity: 1; transform: none; }
+    }
+    .page.is-revealing .rv { animation: revealIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(var(--i, 0) * 80ms + 150ms); }
+    .page.is-revealing .page-title { animation: titleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: 80ms; }
+
+    .reel-card, .feed-card, .post-card-feed, .brand-card-small { position: relative; cursor: zoom-in; }
+    .reel-card[data-label]::after {
+      content: attr(data-label);
+      position: absolute; left: 10px; bottom: 10px;
+      background: rgba(25, 24, 31, 0.78); color: #fff;
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 20px; backdrop-filter: blur(6px);
+      opacity: 0; transform: translateY(6px); transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+    .reel-card[data-label]::before {
+      content: ''; position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent-yellow); box-shadow: 0 0 0 4px rgba(241, 184, 13, 0.25); z-index: 2;
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+    }
+    .reel-card:hover::after { opacity: 1; transform: none; }
+    .reel-card:hover::before { opacity: 1; }
+    .reel-card:hover video { transform: scale(1.04); }
+    .reel-card video { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    @media (hover: none) { .reel-card[data-label]::after { opacity: 1; transform: none; } }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center;
+      background: rgba(25, 24, 31, 0.88); backdrop-filter: blur(8px);
+      opacity: 0; pointer-events: none; transition: opacity 0.35s ease; cursor: zoom-out; padding: 4vh 4vw;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox-stage { max-width: 92vw; max-height: 88vh; transform: scale(0.92); transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    .lightbox.open .lightbox-stage { transform: none; }
+    .lightbox-stage img, .lightbox-stage video { display: block; max-width: 92vw; max-height: 88vh; width: auto; height: auto; border-radius: 18px; box-shadow: 0 30px 60px rgba(0,0,0,0.45); }
+    .lightbox-close {
+      position: absolute; top: 1.25rem; right: 1.5rem; width: 40px; height: 40px; border-radius: 50%; border: none;
+      background: var(--accent-yellow); color: var(--text-dark); font-size: 1.3rem; font-weight: 800; cursor: pointer;
+    }
+    .lightbox-caption { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.8); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+    @media (prefers-reduced-motion: reduce) {
+      .page.is-revealing .rv, .page.is-revealing .page-title { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -601,12 +651,11 @@
           <div><span class="section-header-tag">02 / PROYECTOS</span><h2 class="page-title">Contenido Audiovisual & Redes</h2></div>
         </div>
         <div class="reels-grid">
-          <div class="reel-card"><video src="alberdi-reel.mp4" autoplay loop muted playsinline preload="auto"></video></div>
-          <div class="reel-card"><video src="appbse-reel.mp4" autoplay loop muted playsinline preload="auto"></video></div>
-          <div class="reel-card"><video src="sol-reel.mp4" autoplay loop muted playsinline preload="auto"></video></div>
-          <div class="reel-card"><img src="historia1.png" alt=""></div>
-          <div class="reel-card"><img src="historia3.png" alt=""></div>
-          <div class="reel-card"><img src="historia4.png" alt=""></div>
+          <div class="reel-card" data-label="Alberdi Automotores · Reel"><video src="alberdi-reel.mp4" poster="alberdi-poster.jpg" autoplay loop muted playsinline preload="auto"></video></div>
+          <div class="reel-card" data-label="Banco BSE · App"><video src="appbse-reel.mp4" poster="appbse-poster.jpg" autoplay loop muted playsinline preload="auto"></video></div>
+          <div class="reel-card" data-label="Tarjeta Sol · Reel"><video src="sol-reel.mp4" poster="sol-poster.jpg" autoplay loop muted playsinline preload="auto"></video></div>
+          <div class="reel-card" data-label="Ministerio Público Fiscal · 25N"><video src="mpf-25n-reel.mp4" poster="mpf-25n-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Video para redes del Ministerio Público Fiscal por el 25N"></video></div>
+          <div class="reel-card" data-label="Onira · Reel de anuncio"><video src="onira-reel.mp4" poster="onira-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Reel de anuncio de la tienda Onira"></video></div>
         </div>
         <p class="section-header-tag">FEEDS DESTACADOS</p>
         <div class="feeds-three-grid">
@@ -792,6 +841,79 @@
         slider.style.transform = 'none';
       }
     });
+  </script>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" aria-label="Cerrar">×</button>
+    <div class="lightbox-stage" id="lightbox-stage"></div>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+  <script>
+    /* Mejoras dic 2026 */
+    (function () {
+      const pages = Array.from(document.querySelectorAll('.page'));
+      const revealSel = '.hero-card-dark, .cv-card-light, .reel-card, .feed-card, .brand-card-small, .figma-container, .post-card-feed, .invitation-showcase-pro';
+      pages.forEach(p => p.querySelectorAll(revealSel).forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--i', i); }));
+
+      function reveal(page) {
+        if (!page) return;
+        page.classList.remove('is-revealing'); void page.offsetWidth; page.classList.add('is-revealing');
+      }
+      function syncVideos(activeIndex) {
+        pages.forEach((p, i) => p.querySelectorAll('video').forEach(v => {
+          if (isMobile() || i === activeIndex) { v.play && v.play().catch(() => {}); } else { v.pause(); }
+        }));
+      }
+
+      const originalGoTo = window.goToPage;
+      window.goToPage = function (index) { originalGoTo(index); if (!isMobile()) { reveal(pages[index]); syncVideos(index); } };
+      window.nextPage = function () { window.goToPage((currentPage + 1) % totalPages); };
+      window.prevPage = function () { window.goToPage((currentPage - 1 + totalPages) % totalPages); };
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => entries.forEach(e => {
+          if (e.isIntersecting && isMobile() && !e.target.dataset.seen) { e.target.dataset.seen = '1'; reveal(e.target); }
+        }), { threshold: 0.15 });
+        pages.forEach(p => io.observe(p));
+      }
+      if (pages[0]) pages[0].dataset.seen = '1';
+      reveal(pages[0]); syncVideos(0);
+
+      const lb = document.getElementById('lightbox');
+      const stage = document.getElementById('lightbox-stage');
+      const caption = document.getElementById('lightbox-caption');
+      function openLightbox(card) {
+        const media = card.querySelector('video, img'); if (!media) return;
+        stage.innerHTML = '';
+        let el;
+        if (media.tagName === 'VIDEO') {
+          el = document.createElement('video');
+          el.src = media.currentSrc || media.src; el.muted = true; el.loop = true; el.autoplay = true;
+          el.playsInline = true; el.setAttribute('playsinline', ''); el.currentTime = media.currentTime || 0;
+        } else { el = document.createElement('img'); el.src = media.currentSrc || media.src; el.alt = media.alt || ''; }
+        stage.appendChild(el);
+        caption.textContent = card.dataset.label || '';
+        lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+        if (el.play) el.play().catch(() => {});
+      }
+      function closeLightbox() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); setTimeout(() => { if (!lb.classList.contains('open')) stage.innerHTML = ''; }, 350); }
+      document.querySelectorAll('.reel-card, .feed-card, .post-card-feed, .brand-card-small').forEach(c => c.addEventListener('click', () => openLightbox(c)));
+      lb.addEventListener('click', closeLightbox);
+
+      document.addEventListener('keydown', e => {
+        if (lb.classList.contains('open')) { if (e.key === 'Escape') closeLightbox(); return; }
+        if (isMobile()) return;
+        if (e.key === 'ArrowRight') window.nextPage();
+        if (e.key === 'ArrowLeft') window.prevPage();
+      });
+
+      let touchX = null;
+      document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+      document.addEventListener('touchend', e => {
+        if (touchX === null || isMobile() || lb.classList.contains('open')) { touchX = null; return; }
+        const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+        if (Math.abs(dx) > 60) { dx < 0 ? window.nextPage() : window.prevPage(); }
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
