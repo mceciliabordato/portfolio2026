@@ -34,7 +34,7 @@
 
     .portfolio-slider {
       display: flex;
-      width: 500vw;
+      width: 600vw;
       height: 100vh;
       transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -439,6 +439,28 @@
     }
     .nav-arrow:hover { background-color: var(--accent-yellow); transform: scale(1.1); }
 
+
+    /* Página 6: tienda online */
+    .shop-grid { display: grid; grid-template-columns: 340px 1fr; gap: 2rem; align-items: stretch; }
+    .shop-info { background: var(--card-dark); color: var(--text-light); border-radius: 24px; padding: 2.25rem 2rem; display: flex; flex-direction: column; gap: 1.1rem; box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+    .shop-info h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
+    .shop-info p { font-size: 0.9rem; line-height: 1.6; color: rgba(255,255,255,0.75); }
+    .shop-info ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.85rem; font-weight: 600; }
+    .shop-info li::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-yellow); margin-right: 0.6rem; vertical-align: middle; }
+    .shop-tag { align-self: flex-start; font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; background: rgba(142,122,226,0.25); color: #c9bef7; padding: 4px 10px; border-radius: 20px; }
+    .shop-link { margin-top: auto; align-self: flex-start; background: var(--accent-yellow); color: var(--text-dark); text-decoration: none; font-weight: 800; font-size: 0.85rem; padding: 0.75rem 1.4rem; border-radius: 30px; transition: transform 0.3s ease; }
+    .shop-link:hover { transform: scale(1.05); }
+    .shop-screens { position: relative; min-height: 70vh; }
+    .browser-frame { position: absolute; width: 68%; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 25px 50px rgba(25,24,31,0.18); cursor: zoom-in; transition: transform 0.4s ease; }
+    .browser-frame:hover { transform: translateY(-4px); z-index: 3; }
+    .browser-frame .browser-bar { height: 26px; background: #ebe8df; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+    .browser-frame .browser-bar span { width: 9px; height: 9px; border-radius: 50%; background: #c9c5ba; }
+    .browser-frame img { display: block; width: 100%; height: auto; }
+    .browser-frame.bf-back { top: 0; left: 0; }
+    .browser-frame.bf-front { bottom: 0; right: 0; z-index: 2; }
+    @media (max-width: 1024px) { .shop-grid { grid-template-columns: 1fr; } .shop-screens { min-height: 520px; } }
+    @media (max-width: 768px) { .shop-screens { min-height: 0; display: flex; flex-direction: column; gap: 1rem; } .browser-frame { position: static; width: 100%; } }
+
     @media (max-width: 1024px) {
       .page { padding: 2rem 2rem 5rem 2rem; }
       .hero-grid { grid-template-columns: 320px 1fr; gap: 1.5rem; }
@@ -786,6 +808,33 @@
       </div>
     </section>
 
+    <!-- PÁGINA 6: TIENDA ONLINE -->
+    <section class="page" id="page-5">
+      <div>
+        <div class="page-header">
+          <div>
+            <span class="section-header-tag">06 / E-COMMERCE</span>
+            <h2 class="page-title">Tienda Online · Onira</h2>
+          </div>
+        </div>
+
+        <div class="shop-grid">
+          <div class="shop-info">
+            <span class="shop-tag">Proyecto propio · Tiendanube</span>
+            <h3>Onira</h3>
+            <p>Mi tienda de remeras y cuadros inspirados en cine, series y música. La diseñé de punta a punta y la mantengo con drops semanales.</p>
+            <ul><li>Identidad de marca y logo</li><li>Diseño de la tienda, banners y portadas</li><li>Fichas de producto y mockups</li><li>Campañas de lanzamiento para redes</li></ul>
+            <a class="shop-link" href="https://onirashop.mitiendanube.com" target="_blank" rel="noopener">Visitar la tienda ↗</a>
+          </div>
+          <div class="shop-screens">
+            <div class="browser-frame bf-back" data-label="Onira · Página de inicio"><div class="browser-bar"><span></span><span></span><span></span></div><img src="onira-tienda-home.jpg" alt="Página de inicio de la tienda Onira" loading="lazy"></div>
+            <div class="browser-frame bf-front" data-label="Onira · Ficha de producto"><div class="browser-bar"><span></span><span></span><span></span></div><img src="onira-tienda-producto.jpg" alt="Ficha de producto de la tienda Onira" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
   </div>
 
   <!-- NAVIGATION -->
@@ -797,13 +846,14 @@
       <div class="dot" onclick="goToPage(2)"></div>
       <div class="dot" onclick="goToPage(3)"></div>
       <div class="dot" onclick="goToPage(4)"></div>
+      <div class="dot" onclick="goToPage(5)"></div>
     </div>
     <button class="nav-arrow" onclick="nextPage()">›</button>
   </div>
 
   <script>
     let currentPage = 0;
-    const totalPages = 5;
+    const totalPages = 6;
     const slider = document.getElementById('slider');
     const dots = document.querySelectorAll('.dot');
 
@@ -851,7 +901,7 @@
     /* Mejoras dic 2026 */
     (function () {
       const pages = Array.from(document.querySelectorAll('.page'));
-      const revealSel = '.hero-card-dark, .cv-card-light, .reel-card, .feed-card, .brand-card-small, .figma-container, .post-card-feed, .invitation-showcase-pro';
+      const revealSel = '.hero-card-dark, .cv-card-light, .shop-info, .browser-frame, .reel-card, .feed-card, .brand-card-small, .figma-container, .post-card-feed, .invitation-showcase-pro';
       pages.forEach(p => p.querySelectorAll(revealSel).forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--i', i); }));
 
       function reveal(page) {
@@ -896,7 +946,7 @@
         if (el.play) el.play().catch(() => {});
       }
       function closeLightbox() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); setTimeout(() => { if (!lb.classList.contains('open')) stage.innerHTML = ''; }, 350); }
-      document.querySelectorAll('.reel-card, .feed-card, .post-card-feed, .brand-card-small').forEach(c => c.addEventListener('click', () => openLightbox(c)));
+      document.querySelectorAll('.reel-card, .feed-card, .post-card-feed, .brand-card-small, .browser-frame').forEach(c => c.addEventListener('click', () => openLightbox(c)));
       lb.addEventListener('click', closeLightbox);
 
       document.addEventListener('keydown', e => {
